@@ -1,0 +1,13 @@
+# One free web service. Rooms live in this one copy, so never run more than one.
+services:
+  - type: web
+    name: superdark
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: node server/index.js
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
